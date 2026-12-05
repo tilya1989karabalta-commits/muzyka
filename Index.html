@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TILATA AI MUSIC STUDIO PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:25px 10px;
+ background:linear-gradient(135deg,#211443,#102b48);
+}
+h1{color:#b99aff;font-size:27px}
+header p{color:#55e5e9}
+main{max-width:750px;margin:auto;padding:14px}
+.card{
+ background:#17172b;border:1px solid #39345a;
+ border-radius:17px;padding:17px;margin:14px 0;
+}
+h2{color:#b99aff;font-size:19px}
+button,select,input,textarea{
+ width:100%;padding:13px;margin:7px 0;
+ border-radius:10px;border:1px solid #51456e;
+ background:#101020;color:white;font-size:15px;
+}
+button{
+ background:linear-gradient(100deg,#7449d9,#267fba);
+ border:0;font-weight:bold;cursor:pointer;
+}
+textarea{min-height:110px;resize:vertical}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1}
+audio{width:100%;margin-top:12px}
+.status{
+ padding:12px;background:#25213d;
+ border-radius:10px;font-size:13px;
+ color:#b9e8ff;white-space:pre-wrap;
+}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+ <p>TILATA CREATIVE TECHNOLOGY</p>
+ <h1>🎵 TILATA AI MUSIC STUDIO PRO</h1>
+ <p>CREATE • SING • MIX • MASTER</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🎧 Музыкалык студия</h2>
+<div class="tabs">
+<button onclick="show('create')">CREATE SONG</button>
+<button onclick="show('beat')">MY BEAT</button>
+</div>
+</div>
+
+<section id="create" class="card">
+<h2>🎼 Жаңы ыр жаратуу</h2>
+
+<label>Ырдын тили</label>
+<select id="lang">
+<option value="Kyrgyz">Кыргызча</option>
+<option value="Russian">Орусча</option>
+<option value="English">Англисче</option>
+<option value="Turkish">Түркчө</option>
+<option value="Uzbek">Өзбекче</option>
+<option value="Other">Башка тил</option>
+</select>
+
+<label>Ырдын тексти</label>
+<textarea id="lyrics" placeholder="Ырдын текстин жаз..."></textarea>
+
+<label>Ырдын темасы жана стили</label>
+<textarea id="style" placeholder="Мисалы: профессионалдуу кыргыз поп, эмоционалдуу, заманбап аранжировка..."></textarea>
+
+<label>Вокал</label>
+<select id="voice">
+<option>Female vocal</option>
+<option>Male vocal</option>
+<option>Duet</option>
+<option>Child vocal</option>
+<option>Instrumental</option>
+</select>
+
+<label>Музыканын жанры</label>
+<select id="genre">
+<option>Pop</option>
+<option>Dance</option>
+<option>EDM</option>
+<option>Hip-Hop</option>
+<option>R&B</option>
+<option>Rock</option>
+<option>Folk</option>
+<option>Ballad</option>
+<option>Jazz</option>
+</select>
+
+<label>Темп BPM</label>
+<input id="bpm" type="number" placeholder="Мисалы: 100">
+
+<button onclick="createSong()">✨ CREATE AI SONG</button>
+<div id="result" class="status">Ыр жаратууга даяр.</div>
+</section>
+
+<section id="beat" class="card" style="display:none">
+<h2>🎤 Ырды минусовкага ырдатуу</h2>
+
+<label>Минусовканы жүктөө</label>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls style="display:none"></audio>
+
+<label>Ырдын тексти</label>
+<textarea id="beatLyrics" placeholder="Ырдын текстин киргиз..."></textarea>
+
+<label>Тил</label>
+<select id="beatLang">
+<option>Kyrgyz</option>
+<option>Russian</option>
+<option>English</option>
+</select>
+
+<label>Вокал</label>
+<select id="beatVoice">
+<option>Female vocal</option>
+<option>Male vocal</option>
+<option>Duet</option>
+</select>
+
+<button onclick="singBeat()">🎙️ SING ON MY BEAT</button>
+<div id="beatResult" class="status">Минусовка жана текст күтүлүүдө.</div>
+</section>
+
+<div class="card">
+<h2>🌐 AI MUSIC ENGINE</h2>
+<p class="small">
+ACE-Step AI музыка генератору. Төмөнкү шилтеме аркылуу
+ачып, даярдалган промптту колдонсоң болот.
+</p>
+<button onclick="window.open('https://huggingface.co/spaces/MBLF/ACE-Step-1.5','_blank')">
+OPEN AI MUSIC ENGINE ↗
+</button>
+</div>
+
+<div class="card">
+<h2>🎚️ Studio Information</h2>
+<p class="small">
+TILATA AI MUSIC STUDIO PRO<br>
+Multi-language music workspace<br>
+Mobile Android compatible<br>
+Acode + GitHub Pages
+</p>
+</div>
+
+</main>
+
+<script>
+function show(id){
+ document.getElementById('create').style.display=
+ id==='create'?'block':'none';
+ document.getElementById('beat').style.display=
+ id==='beat'?'block':'none';
+}
+
+document.getElementById('audioFile').onchange=function(){
+ let file=this.files[0];
+ if(file){
+  let player=document.getElementById('player');
+  player.src=URL.createObjectURL(file);
+  player.style.display='block';
+ }
+};
+
+function createSong(){
+ let language=document.getElementById('lang').value;
+ let lyrics=document.getElementById('lyrics').value;
+ let style=document.getElementById('style').value;
+ let voice=document.getElementById('voice').value;
+ let genre=document.getElementById('genre').value;
+ let bpm=document.getElementById('bpm').value||'Auto';
+
+ if(!lyrics&&!style){
+  alert('Текст же ырдын темасын жаз!');
+  return;
+ }
+
+ let prompt=`Create an original professional ${genre} song.
+Language: ${language}.
+Vocal: ${voice}.
+BPM: ${bpm}.
+Style: ${style}.
+Lyrics: ${lyrics}.
+Use natural pronunciation, clear diction,
+professional arrangement and high quality sound.`;
+
+ navigator.clipboard.writeText(prompt).then(()=>{
+  document.getElementById('result').textContent=
+  'AI тапшырмасы даяр жана көчүрүлдү!\n'+
+  'Эми OPEN AI MUSIC ENGINE баскычын басып, промптту киргиз.';
+ }).catch(()=>{
+  document.getElementById('result').textContent=prompt;
+ });
+}
+
+function singBeat(){
+ let file=document.getElementById('audioFile').files[0];
+ let lyrics=document.getElementById('beatLyrics').value;
+ let language=document.getElementById('beatLang').value;
+ let voice=document.getElementById('beatVoice').value;
+
+ if(!file){alert('Минусовканы жүктө!');return}
+ if(!lyrics){alert('Текстти жаз!');return}
+
+ let prompt=`Add ${voice} to the uploaded backing track.
+Language: ${language}.
+Follow original tempo, key and rhythm.
+Lyrics: ${lyrics}`;
+
+ navigator.clipboard.writeText(prompt).then(()=>{
+  document.getElementById('beatResult').textContent=
+  'Тапшырма көчүрүлдү!\n'+
+  'Минусовканы жана текстти AI вокал функциясын колдогон серверге жөнөтүү керек.\n'+
+  'Бул демо азырынча вокалды өзү кошпойт.';
+ }).catch(()=>{
+  document.getElementById('beatResult').textContent=prompt;
+ });
+}
+</script>
+
+</body>
+</html>
